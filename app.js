@@ -1,5 +1,5 @@
 import express from 'express' //imp. server come, dove
-import giochiRouter from './routers/giochiRouter.js';
+import gamesRouter from './routers/gamesRouter.js';
 import notFound from './middldewares/notFound.js';
 import errorHandler from './middldewares/errorHandler.js';
 
@@ -13,12 +13,13 @@ app.use(express.json());
 app.get('/', (req, res) => {
     res.send('start server');
 });
-app.use('/giochi', giochiRouter);
+app.use('/games', gamesRouter);
 
 
 //gestori di errore
-app.use(notFound);//non trovato
+//app.use(notFound, errorHandler);
 app.use(errorHandler);//sv.
+app.use(notFound)//en.po.
 //start server
 app.listen(port, () => {
     console.log(`start server http://localhost:${port}`);
