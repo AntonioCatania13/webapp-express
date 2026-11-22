@@ -1,6 +1,6 @@
-function notFound(req, res) {
+function notFound(req, res, next) {
     res.status(404).json({
-        error:'endpoint non trovato'
+        error:'endpoint not found'
     });
 };
 
