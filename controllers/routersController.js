@@ -10,3 +10,13 @@ export async function index(req, res) {
     
     res.json(game);
 }
+
+export async function show(req, res) {
+    const id = Number(req.params.id);
+    const game = await prisma.game.findUnique({
+        where: {
+            id,
+        }
+    });
+    res.json(game);
+}

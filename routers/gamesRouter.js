@@ -1,6 +1,6 @@
 import express from 'express'
 import prisma from '../lib/prismaClient.js';
-import { index } from '../controllers/routersController.js';
+import { index, show } from '../controllers/routersController.js';
 
 const games = express.Router();
 
@@ -8,10 +8,7 @@ const games = express.Router();
 games.get('/', index);
 
 //show s.
-games.get('/:id', (req, res) => {
-    const id = Number(req.params.id);
-    res.send(`gioco specifico id: ${id}`);
-});
+games.get('/:id', show);
 
 //store c.
 games.post('/', (req, res) => {
