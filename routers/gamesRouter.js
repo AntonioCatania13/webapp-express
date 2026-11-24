@@ -1,6 +1,6 @@
 import express from 'express'
 import prisma from '../lib/prismaClient.js';
-import { index, show } from '../controllers/routersController.js';
+import { index, show, store } from '../controllers/gameController.js';
 
 const games = express.Router();
 
@@ -11,9 +11,7 @@ games.get('/', index);
 games.get('/:id', show);
 
 //store c.
-games.post('/', (req, res) => {
-    res.send('creazione di un nuovo gioco');
-});
+games.post('/', store);
 
 //update m.
 games.patch('/:id', (req,res) => {

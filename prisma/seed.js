@@ -9,18 +9,18 @@ async function main() {
     
     //create
     const categoriesNames = ["Astratti", "Per famiglie", "Party game", "Strategici", "Tematici", "Per bambini", "Cooperativi", "Deduzione"];
-    
+    //molt.
     await prisma.category.createMany({
         data: categoriesNames.map((name) => ({
             name,
         })),
     });
-
+    //
     const categories = await prisma.category.findMany();
     console.log(categories)
     
     const gameNames = ["Catan", "Carcassonne", "Ticket to Ride", "Azul", "Dixit", "Codenames", "Pandemic", "Terraforming Mars", "7 Wonders", "Splendor", "Cluedo", "Dead of Winter", "Memoir '44", "Il Frutteto", "Santorini"]
-
+    //my, feker
     await prisma.game.createMany({
         data: gameNames.map((name) => {
             const playersMin = faker.number.int({min: 1, max: 4});
@@ -37,7 +37,7 @@ async function main() {
             }
         })
     })
-
+    
     const games = await prisma.game.findMany();
     console.log(games)
 }
