@@ -17,7 +17,7 @@ export async function index(req, res) {
 
 export async function show(req, res) {
     const id = Number(req.params.id);
-    const game = await validateId(res, prisma.game, id, 400, 404, 'invalid id game', 'game not faund')
+    const game = await validateId(res, prisma.game, id, 400, 404, 'invalid game id', 'game not found')
     // const game = await prisma.game.findUnique({
     //     where: {
     //         id,
@@ -53,4 +53,18 @@ export async function store(req, res) {
         }
     });
     res.status(201).json(game);
+}
+
+export async function destroy(req, res) {
+    const id = Number(req.params.id);
+
+    const existing = await validateId(res, prisma.game, id, 400, 404, 'invalid game id', 'game not found');
+    if (!existing) return;
+
+   await prisma.game.delete({
+    where: {
+        id,
+    }
+   });
+   res.sendStatus(204)
 }
