@@ -1,4 +1,5 @@
 import express from 'express' //imp. server come, dove
+import cors from 'cors'
 import gamesRouter from './routers/gamesRouter.js';
 import notFound from './middldewares/notFound.js';
 import errorHandler from './middldewares/errorHandler.js';
@@ -8,6 +9,9 @@ const port = process.env.APP_PORT;
 
 //abilitazione p.
 app.use(express.json());
+app.use(cors({
+    origin: "http://localhost:5173"
+}))
 
 //rotta
 app.get('/', (req, res) => {
