@@ -17,13 +17,8 @@ export async function index(req, res) {
 
 export async function show(req, res) {
     const id = Number(req.params.id);
-    const game = await validateId(res, prisma.game, id, 400, 404, 'invalid game id', 'game not found')
-    // const game = await prisma.game.findUnique({
-    //     where: {
-    //         id,
-    //     }
-    // });
-    //console.log(validateId());
+    const game = await validateId(res, prisma.game, id, 400, 404, 'invalid game id', 'game not found', {category: true})
+    if (!game) return;
     
     res.json(game);
 }
