@@ -1,8 +1,9 @@
 import express from 'express' //imp. server come, dove
 import cors from 'cors'
-import gamesRouter from './routers/gamesRouter.js';
-import notFound from './middldewares/notFound.js';
-import errorHandler from './middldewares/errorHandler.js';
+import gameRouter from './routers/gameRouter.js';
+import categoryRouter from './routers/categoryRouter.js'
+import notFound from './middlewares/notFound.js';
+import errorHandler from './middlewares/errorHandler.js';
 
 const app = express()
 const port = process.env.APP_PORT;
@@ -17,7 +18,8 @@ app.use(cors({
 app.get('/', (req, res) => {
     res.send('start server');
 });
-app.use('/games', gamesRouter);
+app.use('/games', gameRouter);
+app.use('/categories', categoryRouter);
 
 
 //gestori di errore
