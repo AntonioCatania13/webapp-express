@@ -28,8 +28,8 @@ export async function store(req, res) {
     const {name, playersMin, playersMax, ageMin, time, description, image, difficulty, categoryId} = req.body;
     //vali.param.ogge.
     if (!validateString(res, name, 400, 'Name must be a text, max 50 characters', 50)) return;
-    if (description !== undefined && !validateString(res, description, 400, 'Description must be a text')) return;
-    if (image !== undefined && !validateString(res, image, 400, 'Invalid image URL (must start with http: or https:)', 255, true)) return;
+    if (description && !validateString(res, description, 400, 'Description must be a text')) return;
+    if (image && !validateString(res, image, 400, 'Invalid image URL (must start with http: or https:)', 255, true)) return;
     if (!checkInteger(res, playersMin, 400, 'playersMin must be an integer')) return;
     if (!checkInteger(res, playersMax, 400, 'playersMax must be an integer')) return;
     if (playersMax < playersMin) return sendError(res, 400, 'playersMax must be greater than or equal to playersMin');
@@ -44,7 +44,7 @@ export async function store(req, res) {
     //create
     const game = await prisma.game.create({
         data: {
-            name: name.trim(), playersMin, playersMax, ageMin, time, description, image, difficulty, categoryId
+            name: name.trim(), playersMin, playersMax, ageMin, time, description: description || null, image: image || null, difficulty, categoryId
         }
     });
     res.status(201).json(game);
